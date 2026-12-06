@@ -1,0 +1,29 @@
+// Mẫu cấu hình OpenClaw: Grok trả lời trên Zalo cá nhân, chế độ an toàn.
+// Chép các phần này vào ~/.openclaw/openclaw.json (hoặc dùng `openclaw config`).
+// Đăng nhập Zalo được lưu riêng bởi `openclaw channels login --channel zalouser`;
+// đừng chép thông tin đăng nhập vào file này.
+{
+  agents: {
+    defaults: {
+      // Đăng nhập trước: openclaw models auth login --provider xai --method oauth
+      model: { primary: "xai/grok-4.7" },
+      models: { "xai/grok-4.7": { alias: "Grok" } },
+    },
+  },
+  plugins: {
+    entries: {
+      zalouser: { enabled: true }, // openclaw plugins install @openclaw/zalouser
+    },
+  },
+  channels: {
+    zalouser: {
+      enabled: true,
+      // Chỉ trả lời người có ID trong allowFrom. Đổi sang "pairing" để người lạ xin mã duyệt.
+      dmPolicy: "allowlist",
+      // ID Zalo dạng số: openclaw directory peers list --channel zalouser --query "tên"
+      allowFrom: ["<ZALO_USER_ID>"],
+      // Tắt nhóm lúc đầu. Khi bật, nên dùng "allowlist" + requireMention.
+      groupPolicy: "disabled",
+    },
+  },
+}
